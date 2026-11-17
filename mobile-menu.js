@@ -5,13 +5,15 @@
     function setupMobileMenu() {
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const mainNav = document.getElementById('mainNav');
+        const headerMenu = mainNav && mainNav.closest('.header-nav-container');
         
-        if (!mobileMenuBtn || !mainNav) return;
+        if (!mobileMenuBtn || !mainNav || !headerMenu) return;
 
         // Toggle menu on button click
         mobileMenuBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            const isActive = mainNav.classList.toggle('active');
+            const isActive = headerMenu.classList.toggle('active');
+            mainNav.classList.toggle('active', isActive);
             mobileMenuBtn.classList.toggle('active', isActive);
             mobileMenuBtn.setAttribute('aria-expanded', isActive);
             mobileMenuBtn.setAttribute('aria-label', isActive ? 'Cerrar menú' : 'Abrir menú');
@@ -43,8 +45,8 @@
 
         // Close menu when clicking outside
         document.addEventListener('click', (e) => {
-            if (mainNav.classList.contains('active') && 
-                !mainNav.contains(e.target) && 
+            if (headerMenu.classList.contains('active') && 
+                !headerMenu.contains(e.target) && 
                 !mobileMenuBtn.contains(e.target)) {
                 closeMenu();
             }
@@ -52,7 +54,7 @@
 
         // Close menu on Escape key
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && mainNav.classList.contains('active')) {
+            if (e.key === 'Escape' && headerMenu.classList.contains('active')) {
                 closeMenu();
             }
         });
@@ -62,7 +64,7 @@
         window.addEventListener('resize', () => {
             clearTimeout(resizeTimer);
             resizeTimer = setTimeout(() => {
-                if (window.innerWidth > 768 && mainNav.classList.contains('active')) {
+                if (window.innerWidth > 768 && headerMenu.classList.contains('active')) {
                     closeMenu();
                 }
                 // Close dropdowns on resize to desktop
@@ -75,6 +77,7 @@
         });
 
         function closeMenu() {
+            headerMenu.classList.remove('active');
             mainNav.classList.remove('active');
             mobileMenuBtn.classList.remove('active');
             mobileMenuBtn.setAttribute('aria-expanded', 'false');
