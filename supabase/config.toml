@@ -1,0 +1,6 @@
+project_id = "bemeygiosjhwhjjcdhce"
+
+# La web usa la clave "publishable" (sb_publishable_...), que no es un JWT,
+# así que la función no debe exigir verificación de JWT.
+[functions.translate]
+verify_jwt = false

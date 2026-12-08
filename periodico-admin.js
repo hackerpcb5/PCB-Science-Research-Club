@@ -428,7 +428,7 @@
 
         container.innerHTML = galeria.map(img => `
             <div class="galeria-item" data-id="${img.id}">
-                <img src="${img.url}" alt="${img.titulo || 'Imagen'}" style="width:100%;height:150px;object-fit:cover;border-radius:8px;">
+                <img src="${img.url}" alt="${img.titulo || 'Imagen'}" style="width:100%;height:150px;object-fit:contain;background:var(--surface-2);border-radius:8px;">
                 <div style="padding:8px;">
                     <strong>${img.titulo || 'Sin título'}</strong>
                     <div style="font-size:12px;color:#666;margin-top:4px;">Orden: ${img.orden}</div>
