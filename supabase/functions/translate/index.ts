@@ -8,7 +8,7 @@
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
-const DEEPL_API_KEY = Deno.env.get("DEEPL_API_KEY") ?? "";
+const DEEPL_API_KEY = Deno.env.get("3c140719-c2c2-44ec-96e3-e375ec7e749e:fx") ?? "";
 const DEEPL_URL = DEEPL_API_KEY.endsWith(":fx")
   ? "https://api-free.deepl.com/v2/translate"
   : "https://api.deepl.com/v2/translate";
