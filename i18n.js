@@ -55,7 +55,7 @@
     // ---------- Llamada a la Edge Function ----------
     async function requestTranslations(texts) {
         if (!window.supabaseClient) throw new Error('Supabase no está inicializado');
-        const { data, error } = await window.supabaseClient.functions.invoke('translate', {
+        const { data, error } = await window.supabaseClient.functions.invoke('super-responder', {
             body: { text: texts, target_lang: TARGET.deepl }
         });
         if (error) throw error;
