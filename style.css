@@ -1764,7 +1764,7 @@ html[data-theme="dark"] .theme-icon-moon {
 /* Leadership */
 .leadership-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 30px;
     margin-top: 30px;
 }
@@ -2242,6 +2242,10 @@ html[data-theme="dark"] .theme-icon-moon {
         font-size: 1.1rem;
     }
 
+    .slide-caption p {
+        font-size: 0.8rem;
+    }
+
     .admin-container {
         flex-direction: column;
     }
@@ -2412,6 +2416,10 @@ html[data-theme="dark"] .theme-icon-moon {
 
     .slide-caption h3 {
         font-size: 1.1rem;
+    }
+
+    .slide-caption p {
+        font-size: 0.8rem;
     }
 
     .admin-container {
@@ -2686,5 +2694,18 @@ html[data-theme="dark"] .theme-icon-moon {
 @media (min-width: 769px) {
     .header-content > .mobile-menu-btn {
         display: none;
+    }
+}
+
+/* Directiva: 3 por fila en escritorio, 2 en tablet (va al final para ganar a reglas sueltas anteriores). */
+@media (min-width: 1025px) {
+    .leadership-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .leadership-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
